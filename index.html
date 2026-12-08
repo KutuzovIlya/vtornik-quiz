@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Викторина на подарок</title>
+<title>EasySong викторина</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap">
@@ -145,7 +145,7 @@ function header(){
     const cls = S.stage==="final" || k<S.i ? "done" : (S.stage==="play" && k===S.i ? "now" : "");
     return `<i class="${cls}"></i>`}).join("");
   const prog = S.stage==="play" ? `Вопрос ${S.i+1} из ${QUESTIONS.length}` : (S.stage==="final" ? "Итоги" : "Подготовка");
-  return `<div class="top"><div class="brand">Вторник<span>.</span> Викторина</div>
+  return `<div class="top"><div class="brand">EasySong<span>.</span> викторина</div>
     <div style="display:flex;gap:12px;align-items:center"><div class="dots" aria-hidden="true">${dots}</div><div class="progress">${prog}</div></div></div>
     ${S.stage==="setup"?"":`<div class="board">${S.names.map((n,p)=>`
       <div class="player ${max>0&&sc[p]===max?"lead":""}"><div class="cap">Игрок ${p+1}</div>
@@ -155,18 +155,13 @@ function header(){
 function setupView(){
   return `<div class="card setup">
     <h1 class="q">Кто сегодня играет?</h1>
-    <p class="lead-in">10 вопросов, у каждого четыре варианта. Ты читаешь вопрос и варианты вслух, игроки отвечают устно. Кто первым ответил верно — жми его имя, ему очко. Ошибся с именем — нажми другое, очко перейдёт. Больше всех очков — забирает подарок.</p>
     ${S.names.map((n,p)=>`<label for="nm${p}">Игрок ${p+1}<input id="nm${p}" value="${esc(n)}" maxlength="24" autocomplete="off"></label>`).join("")}
-    <ul class="rules">
-      <li>При равенстве очков — дополнительный вопрос: кто назовёт число ближе к правильному.</li>
-      <li>Клавиши: ← → — вопросы, пробел — показать ответ, 1 2 3 — отдать очко игроку.</li>
-    </ul>
     <div class="nav"><span></span><button class="primary" data-act="start">Начать викторину</button></div>
   </div>`;
 }
 
 function playView(){
-  const Q = QUESTIONS[S.i], shown = !!S.revealed[S.i], hits = S.hits[S.i]||[false,false,false];
+  const Q = QUESTIONS[S.i], shown = true, hits = S.hits[S.i]||[false,false,false];
   return `<div class="card">
     <div class="qno">Вопрос ${S.i+1}</div>
     <h2 class="q">${esc(Q.q)}</h2>
