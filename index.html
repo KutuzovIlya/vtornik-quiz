@@ -51,6 +51,9 @@ button:disabled{opacity:.4;cursor:default}
 .opt.right{border-color:var(--accent);background:var(--good-bg);box-shadow:var(--glow),inset 0 0 14px rgba(192,77,255,.35)}
 .opt.right b{color:var(--good)}
 .opt.dim{opacity:.45}
+.num{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid var(--accent);border-radius:14px;padding:18px 12px;background:var(--good-bg);box-shadow:var(--glow),inset 0 0 14px rgba(192,77,255,.35);text-align:center}
+.num span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.num b{font-family:var(--display);font-size:clamp(30px,8vw,48px);font-weight:800;color:var(--good);text-shadow:var(--glow);font-variant-numeric:tabular-nums}
 .reveal{display:flex;flex-direction:column;gap:6px;border-top:1px dashed var(--line);padding-top:16px}
 .reveal .ans{font-weight:700;color:var(--good);text-shadow:var(--glow);font-size:18px}
 .reveal p{margin:0;color:var(--muted);max-width:65ch}
@@ -100,7 +103,10 @@ button:disabled{opacity:.4;cursor:default}
   .opts{grid-template-columns:1fr 1fr;gap:6px}
   .opt{padding:9px 10px;font-size:15px;gap:8px;border-radius:10px}
   .opt b{font-size:12px;width:14px}
-  .reveal{padding-top:8px}
+  .num{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid var(--accent);border-radius:14px;padding:18px 12px;background:var(--good-bg);box-shadow:var(--glow),inset 0 0 14px rgba(192,77,255,.35);text-align:center}
+.num span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.num b{font-family:var(--display);font-size:clamp(30px,8vw,48px);font-weight:800;color:var(--good);text-shadow:var(--glow);font-variant-numeric:tabular-nums}
+.reveal{padding-top:8px}
   .reveal p{font-size:13px;line-height:1.35}
   .who{gap:6px}
   .who .lbl{font-size:11px}
@@ -122,26 +128,19 @@ button:disabled{opacity:.4;cursor:default}
 
 <script>
 const QUESTIONS = [
-  {q:"Сколько песен всего создано в Сонграйтере?", o:["~3,5 млн","~6,88 млн","~1,2 млн","~12 млн"], a:1,
-   f:"Около 6,88 миллиона песен."},
-  {q:"Сколько релизов наших пользователей уже вышло на площадках?", o:["~1 200","~3 400","~15 000","~6 650"], a:3,
-   f:"Около 6 650 релизов."},
-  {q:"Сколько нейросетей работает в Сонграйтере?", o:["17","8","32","50"], a:2,
-   f:""},
-  {q:"Сколько раз Илья деплоил с часу ночи до шести утра после переезда на Selectel (с 4 ноября)?", o:["10–11 раз","2–3 раза","5–6 раз","Больше 20"], a:0,
-   f:""},
-  {q:"Сколько песен создал самый активный пользователь?", o:["~7 800","~40 000","~2 300","~15 100"], a:3,
-   f:"Около 15 100 песен."},
-  {q:"Сколько человек создали свою копию голоса?", o:["~38 000","~83 400","~150 000","~12 000"], a:1,
-   f:"Около 83 400 человек."},
-  {q:"Сколько релизов выпустил самый плодовитый автор?", o:["25","120","56–57","12"], a:2,
-   f:""},
+  {q:"Сколько песен всего создано в Сонграйтере?", ans:"≈ 6,88 млн"},
+  {q:"Сколько релизов наших пользователей уже вышло на площадках?", ans:"≈ 6 650"},
+  {q:"Сколько нейросетей работает в Сонграйтере?", ans:"32"},
+  {q:"Сколько раз Илья деплоил с часу ночи до шести утра после переезда на Selectel (с 4 ноября)?", ans:"10–11 раз"},
+  {q:"Сколько песен создал самый активный пользователь?", ans:"≈ 15 100"},
+  {q:"Сколько человек создали свою копию голоса?", ans:"≈ 83 400"},
+  {q:"Сколько релизов выпустил самый плодовитый автор?", ans:"56–57"},
   {q:"Кто самый платящий пользователь Сонграйтера и сколько потратил?", o:["Елена","Олеся","Сергей","Наталья"], a:1,
    f:"272 152 ₽ за 148 оплат. Пришла 3 октября 2025 по рекламе в Telegram. С 28 ноября не заходит, последняя оплата не прошла. Вова, напиши Олесе 😉 — спроси про оплату и расскажи про купоны в декабрьском розыгрыше."},
   {q:"Сколько процентов всех пользователей Сонграйтера пришли по рекламе Жени?", o:["8%","15%","27%","45%"], a:2,
    f:"Около 310 700 человек."},
-  {q:"Сколько раз пользователи просили нейросеть увеличить женскую грудь на фото?", o:["~2 630","~150","~9 000","~800"], a:0,
-   f:"Около 2 630 раз. Увеличить член просили всего 21 раз."}
+  {q:"Сколько раз пользователи просили нейросеть увеличить женскую грудь на фото?", ans:"≈ 2 630",
+   f:"Увеличить член просили всего 21 раз."}
 ];
 const TIEBREAK = {q:"Сколько всего пользователей в Сонграйтере?", a:1160000, unit:"чел.",
   f:"Около 1 160 000 человек."};
@@ -184,7 +183,7 @@ function playView(){
   return `<div class="card">
     <div class="qno">Вопрос ${S.i+1}</div>
     <h2 class="q">${esc(Q.q)}</h2>
-    <div class="opts">${Q.o.map((t,k)=>`<div class="opt ${shown?(k===Q.a?"right":"dim"):""}"><b>${LETTERS[k]}</b><span>${esc(t)}</span></div>`).join("")}</div>
+    ${Q.o?`<div class="opts">${Q.o.map((t,k)=>`<div class="opt ${shown?(k===Q.a?"right":"dim"):""}"><b>${LETTERS[k]}</b><span>${esc(t)}</span></div>`).join("")}</div>`:`<div class="num"><span>Ответ</span><b>${esc(Q.ans)}</b></div>`}
     ${shown?(Q.f?`<div class="reveal"><p>${esc(Q.f)}</p></div>`:"")
       :`<div><button data-act="reveal">Показать ответ</button></div>`}
     <div class="who"><div class="lbl">Кто ответил первым — тому очко</div>
